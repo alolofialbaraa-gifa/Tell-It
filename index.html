@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TellIt - الرئيسية</title>
+  <link rel="stylesheet" href="css/home.css" />
+  <script src="js/modules/formatText.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <script src="https://unpkg.com/twemoji@14.0.2/dist/twemoji.min.js" crossorigin="anonymous"></script>
+
+  <link rel="icon" href="./img/logo.svg" type="image/svg">
+</head>
+
+<body>
+  <!-- شاشة التحميل -->
+  <div id="splash-screen">
+    <div class="logo">TellIt</div>
+  </div>
+
+  <nav class="navbar">
+    <div class="logo">
+      <i class="fas fa-comment-dots"></i>
+      <span>TellIt</span>
+    </div>
+
+    <div class="user-profile">
+      <span>جاري التحميل...</span>
+      <img src="img/default-avatar.jpg" alt="صورة المستخدم" />
+      <a href="setting.html" style="color: white"><i class="fas fa-cog"></i></a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="welcome-card">
+      <h2>مرحبًا بك في TellIt!</h2>
+      <p>
+        هنا يمكنك استقبال الرسائل المجهولة من أصدقائك ومعارفك دون معرفة هوية
+        المرسل. شارك رابط صفحتك مع الآخرين لبدء استقبال الرسائل.
+      </p>
+      <input type="text" id="share-link" readonly />
+      <button class="btn" onclick="copyLink()">
+        <i class="fas fa-share-alt"></i> مشاركة الرابط
+      </button>
+
+      <div class="floating-bubbles"></div>
+    </div>
+
+    <div class="recent-messages">
+      <div class="section-title">
+        <h3>آخر الرسائل</h3>
+        <div class="segmented-control">
+          <div class="segment active" id="received-tab">المستقبلة</div>
+          <div class="segment" id="sent-tab">المرسلة</div>
+          <div class="slider"></div>
+        </div>
+      </div>
+
+      <div id="messages"></div>
+    </div>
+  </div>
+
+  <!-- نافذة الحذف -->
+  <div class="modal" id="deleteModal">
+    <div class="modal-content">
+      <h3>حذف</h3>
+      <p>هل أنت متأكد من أنك تريد حذف هذه الصراحة؟</p>
+      <br />
+      <button class="btn confirm-delete">حذف</button>
+      <button class="btn cancel-delete">إلغاء</button>
+    </div>
+  </div>
+
+  <!-- نافذة الإبلاغ -->
+  <div class="modal" id="reportModal">
+    <div class="modal-content">
+      <h3>يرجى اختيار سبب الإبلاغ:</h3>
+
+      <div class="report-option" data-reason="ألفاظ مسيئة أو خادشة">
+        <i class="fas fa-exclamation-triangle"></i>
+        <span>ألفاظ مسيئة أو خادشة للحياء</span>
+      </div>
+
+      <div class="report-option" data-reason="تحريض على الكراهية أو العنف">
+        <i class="fas fa-bullhorn"></i>
+        <span>تحريض على الكراهية أو العنف</span>
+      </div>
+
+      <div class="report-option" data-reason="تحرش أو تهديد شخصي">
+        <i class="fas fa-user-slash"></i>
+        <span>تحرش أو تهديد مباشر</span>
+      </div>
+
+      <div class="report-option" data-reason="رسائل متكررة أو مزعجة (سبام)">
+        <i class="fas fa-clone"></i>
+        <span>رسائل متكررة أو مزعجة (سبام)</span>
+      </div>
+
+      <div class="report-option" data-reason="محتوى غير لائق أو غير مناسب">
+        <i class="fas fa-ban"></i>
+        <span>محتوى غير لائق أو غير مناسب</span>
+      </div>
+      <div class="report-option" data-reason="other">
+        <i class="fas fa-ellipsis-h"></i>
+        <span>سبب آخر</span>
+      </div>
+
+      <!--سبب آخر -->
+      <div id="customReasonContainer" style="display: none; margin-top: 10px">
+        <textarea id="customReasonInput" placeholder="اكتب السبب هنا..."></textarea>
+        <button id="submitCustomReason" style="margin-top: 10px" class="btn">
+          إرسال السبب
+        </button>
+      </div>
+      <button class="btn cancel-report" style="margin-top: 15px">
+        إلغاء
+      </button>
+    </div>
+  </div>
+
+  <!--نافذة الرد  -->
+  <div id="replyModal" class="modal">
+    <div class="modal-content reply-modal">
+      <div class="modal-header">
+        <div class="header-content">
+          <i class="fas fa-reply icon"></i>
+          <h3>رد على الرسالة</h3>
+        </div>
+        <button class="close-reply" aria-label="إغلاق">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div class="original-message-card">
+          <div class="message-header">
+            <span class="sender">الرسالة الأصلية:</span>
+            <span class="message-date"></span>
+          </div>
+          <div class="original-message-text"></div>
+        </div>
+
+        <div class="public-reply-note">
+          <i class="fas fa-triangle-exclamation"></i>
+          <span>بمجرد الرد على الرسالة، سيظهر الرد للجميع بشكل علني.</span>
+        </div>
+
+        <div class="reply-input-container">
+          <div id="message" class="editor" contenteditable="true" aria-label="محرر النص"></div>
+
+          <!--<span class="char-counter">500 أحرف متبقية</span>-->
+          <div class="formatting-tools">
+            <button title="Ctrl + B" aria-label="نص عريض" id="btn-bold" type="button">
+              <i class="fas fa-bold"></i>
+            </button>
+            <button title="Ctrl + I" aria-label="نص مائل" id="btn-italic" type="button">
+              <i class="fas fa-italic"></i>
+            </button>
+            <button title="Ctrl + Q" aria-label="نص مقتبس" id="btn-quote" type="button">
+              <i class="fas fa-quote-right"></i>
+            </button>
+            <button id="btn-undo" class="format-btn-ZY" title="Ctrl + Z" type="button">
+              <i class="fas fa-undo"></i>
+            </button>
+            <button id="btn-redo" class="format-btn-ZY" title="Ctrl + Y" type="button">
+              <i class="fas fa-redo"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn primary send-reply" id="sendReplyButton">
+          <i class="fas fa-paper-plane"></i>
+          <span>إرسال</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/home.js"></script>
+  <script type="module" src="js/index.js"></script>
+</body>
+
+</html>

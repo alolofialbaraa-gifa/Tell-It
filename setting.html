@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>الإعدادات - TellIt</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/setting.css" />
+    <link rel="icon" href="./img/logo.svg" type="image/svg">
+</head>
+
+<body>
+
+    <div id="splash-screen">
+        <div>TellIt</div>
+    </div>
+
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fas fa-cog"></i>
+            <span>الإعدادات</span>
+        </div>
+        <a href="index.html" class="btn">إلغاء</a>
+    </nav>
+
+    <div class="container">
+        <div class="settings-card">
+            <div class="form-group">
+                <div class="avatar-upload" onclick="document.getElementById('avatarInput').click()">
+                    <img src="img/default-avatar.jpg" class="avatar-preview" id="avatarPreview" />
+                </div>
+                <input type="file" id="avatarInput" accept="image/*" hidden />
+            </div>
+
+            <div class="form-group">
+                <label><i class="fas fa-user"></i> تغيير الاسم</label>
+                <input type="text" class="form-input" placeholder="الاسم الجديد" id="nameInput" />
+            </div>
+
+            <div class="form-group password-reset">
+                <label><i class="fas fa-envelope"></i>البريد الإليكتروني</label>
+                <input type="text" class="form-input" id="email" readonly />
+            </div>
+
+            <div class="form-group password-reset">
+                <label><i class="fas fa-lock"></i> تغيير كلمة المرور</label>
+                <div class="password-display">
+                    <input type="password" class="form-input" value="******" readonly />
+                    <button class="reset-btn" id="resetPasswordBtn" type="button">
+                        <i class="fas fa-envelope"></i> إرسال رابط التعيين
+                    </button>
+                </div>
+            </div>
+
+
+            <!--<div class="form-group">
+                <label><i class="fas fa-link"></i> تغيير رابط المشاركة</label>
+                <input type="text" class="form-input" id="usernameInput" placeholder="مثلاً: tellit.site/u/اسمك" />
+            </div>-->
+
+            <div class="form-group toggle-container" style="display: flex;">
+                <label for="toggleBlock"><i class="fas fa-comment-slash"></i> منع استقبال رسائل جديدة</label>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="toggleMessages">
+                    <span class="slider"></span>
+                </label>
+            </div>
+        </div>
+
+        <button class="save-btn" id="saveSettings">
+            <i class="fas fa-save"></i> حفظ التغييرات
+        </button>
+
+        <div class="privacy-link">
+            <a href="privacy.html"><i class="fas fa-shield-alt"></i> سياسة الخصوصية وشروط الاستخدام</a>
+        </div>
+    </div>
+
+    <script type="module" src="js/setting.js"></script>
+</body>
+
+</html>

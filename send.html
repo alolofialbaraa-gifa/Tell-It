@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TellIt - إرسال رسالة</title>
+  <link rel="stylesheet" href="css/send.css" />
+  <script src="js/modules/formatText.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <script src="https://unpkg.com/twemoji@14.0.2/dist/twemoji.min.js" crossorigin="anonymous"></script>
+  <link rel="icon" href="./img/logo.svg" type="image/svg">
+
+  <!-- وصف لمواقع التواصل -->
+  <meta property="og:title" content="TellIt - أرسل رسالة مجهولة">
+  <meta property="og:description" content="ارسل رسالة مجهولة لأي شخص بدون أن يعرف من أنت.">
+  <meta property="og:type" content="website">
+
+</head>
+
+<body>
+
+  <!-- شاشة التحميل -->
+  <div id="splash-screen">
+    <div>TellIt</div>
+  </div>
+
+  <!-- محتوى التطبيق الرئيسي -->
+  <div class="message-container">
+    <!-- إشعار الحظر -->
+    <div class="ban-notification" id="ban-notification">
+      <div class="ban-content">
+        <div class="ban-title">تم حظرك من ارسال الصراحات</div>
+        <div class="ban-details">
+          <span id="ban-reason">جاري التحميل</span> •
+          <span id="ban-date">جاري التحميل</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="message-header">
+      <img src="img/default-avatar.jpg" alt="صورة المستخدم" class="user-avatar" id="recipient-avatar" />
+      <h1 id="recipient-name">جاري التحميل...</h1>
+      <p id="sub-recipient-name">يمكنك إرسال رسالة مجهولة</p>
+    </div>
+
+    <form class="message-form" id="messageForm">
+      <div class="floating-bubbles"></div>
+      <div class="form-group">
+        <label for="message">رسالتك</label>
+
+        <div id="message" class="editor" contenteditable="true" aria-label="محرر النص"></div>
+
+        <div class="input-footer">
+          <div class="formatting-tools">
+            <button title="Ctrl + B" aria-label="نص عريض" id="btn-bold" type="button">
+              <i class="fas fa-bold"></i>
+            </button>
+            <button title="Ctrl + I" aria-label="نص مائل" id="btn-italic" type="button">
+              <i class="fas fa-italic"></i>
+            </button>
+            <button title="Ctrl + Q" aria-label="نص مقتبس" id="btn-quote" type="button">
+              <i class="fas fa-quote-right"></i>
+            </button>
+            <button id="btn-undo" class="format-btn-ZY" title="Ctrl + Z" type="button">
+              <i class="fas fa-undo"></i>
+            </button>
+            <button id="btn-redo" class="format-btn-ZY" title="Ctrl + Y" type="button">
+              <i class="fas fa-redo"></i>
+            </button>
+          </div>
+
+
+
+          <div class="toggle-name-option">
+            <div id="char-counter">500 أحرف متبقية</div> ||
+            <span>إظهار اسمي</span>
+            <label class="switch">
+              <input type="checkbox" id="showNameToggle" />
+              <span class="slider"></span>
+            </label>
+
+          </div>
+
+        </div>
+      </div>
+
+      <button type="submit" class="btn" id="sent">
+        <i class="fas fa-paper-plane"></i> إرسال الرسالة
+      </button>
+    </form>
+
+    <div id="auth-warning" class="hidden warning-box">
+      <p>يجب تسجيل الدخول أولاً لإرسال الرسائل.</p>
+      <a href="login.html" class="btn">تسجيل الدخول</a>
+    </div>
+
+    </br>
+    <hr></br>
+    <h3>الآراء المسموح بإظهارها</h3></br>
+    <div id="messages"></div>
+
+    <div class="confirmation" id="confirmation">
+      <i class="fas fa-check-circle"></i>
+      <h2>تم إرسال رسالتك بنجاح!</h2>
+      <p>شكرًا لك لإرسال رسالتك، لن يٌعرف من أرسلها</p>
+      <button class="btn" id="sendAnother">
+        <i class="fas fa-undo"></i> إرسال رسالة أخرى
+      </button>
+    </div>
+  </div>
+
+  <a href="index.html" class="floating-btn">
+    <i class="fas fa-home"></i>
+  </a>
+
+  <br>
+  <p id="created">جاري التحميل...</p>
+  <br>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.0.6/purify.min.js"></script>
+  <script type="module" src="js/send.js"></script>
+  <script src="js/bubbles.js"></script>
+</body>
+
+</html>

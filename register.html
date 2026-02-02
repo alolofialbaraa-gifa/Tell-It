@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+    <title>TellIt - إنشاء حساب</title>
+    <link rel="stylesheet" href="css/login.css">
+    <link rel="icon" href="./img/logo.svg" type="image/svg">
+</head>
+
+<body>
+    <!-- شاشة التحميل -->
+    <div id="splash-screen">
+      <div>TellIt</div>
+    </div>
+
+    <div class="login-container">
+        <div class="floating-bubbles"></div>
+
+        <div class="logo">T</div>
+
+        <h1>إنشاء حساب</h1>
+
+        <form id="signup-form">
+            <div class="input-group">
+                <label for="name">اسم المستخدم</label>
+                <input id="name" placeholder="الاسم الكامل (سيظهر للعموم)" required minlength="3">
+            </div>
+
+            <div class="input-group">
+                <label for="email">البريد الإلكتروني</label>
+                <input type="email" id="email" placeholder="example@gmail.com" required>
+            </div>
+
+            <div class="input-group">
+                <label for="password">كلمة المرور</label>
+                <input type="password" id="password" placeholder="6 أحرف على الأقل" required minlength="6">
+                <div class="password-strength"></div>
+            </div>
+
+            <div class="input-group">
+                <label for="confirm-password">تأكيد كلمة المرور</label>
+                <input type="password" id="confirm-password" required>
+            </div>
+
+            <div class="terms">
+                <input type="checkbox" id="terms" required>
+                <label for="terms">أوافق على <a href="privacy.html">الشروط والأحكام</a></label>
+            </div>
+
+            <button type="submit" class="btn">
+                <span class="btn-text">إنشاء حساب</span>
+                <div class="spinner hidden"></div>
+            </button>
+
+            <p id="error" class="error"></p>
+        </form>
+
+        <div class="links">
+            <a href="login.html">لديك حساب؟ سجل الدخول</a>
+        </div>
+    </div>
+
+    <script type="module" src="js/auth/register.js"></script>
+    <script src="js/bubbles.js"></script>
+</body>
+
+</html>

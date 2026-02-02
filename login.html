@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+    <script type="module" src="js/supabase.js"></script>
+    <title>TellIt - تسجيل الدخول</title>
+    <link rel="stylesheet" href="css/login.css">
+    <link rel="icon" href="./img/logo.svg" type="image/svg">
+</head>
+
+<body>
+    <!-- شاشة التحميل -->
+    <div id="splash-screen">
+        <div>TellIt</div>
+    </div>
+
+    <div class="login-container">
+        <div class="floating-bubbles"></div>
+
+        <div class="logo">T</div>
+        <h1>تسجيل الدخول</h1>
+
+        <form id="signup-form">
+            <div class="input-group">
+                <label for="email">البريد الإلكتروني</label>
+                <input type="email" id="email" placeholder="example@gmail.com" required>
+            </div>
+
+            <div class="input-group">
+                <label for="password">كلمة المرور</label>
+                <input type="password" id="password" placeholder="أدخل كلمة المرور" required>
+            </div>
+
+            <button type="submit" class="btn">تسجيل الدخول</button>
+        </form>
+        <div style="align-items: center;">
+            <br><br>
+            <!-- Google Login Button -->
+            <button id="google-login" class="google-btn">
+                <img src="https://www.svgrepo.com/show/475656/google-color.svg" alt="Google Logo" class="google-icon">
+                <span>تسجيل الدخول بواسطة جوجل</span>
+            </button>
+        </div>
+    </div>
+
+    <script src="js/bubbles.js"></script>
+    <script type="module" src="js/auth/login.js"></script>
+
+</html>

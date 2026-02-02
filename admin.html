@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+    <title>TellIt - الإشراف</title>
+    <link rel="stylesheet" href="css/home.css" />
+    <link rel="icon" href="./img/logo.svg" type="image/svg" />
+    <style>
+        .ban-reason-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.reason-option {
+  background-color: #eee;
+  padding: 5px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.reason-option:hover {
+  background-color: #ccc;
+}
+
+    </style>
+  </head>
+
+  <body>
+    <!--ههههه شاشة التحميل -->
+    <div id="splash-screen">
+      <div class="logo">TellIt</div>
+    </div>
+
+    <nav class="navbar">
+      <div class="logo">
+        <span>Admin</span>
+      </div>
+    </nav>
+
+    <div class="message-container">
+      <div class="messages"></div>
+    </div>
+
+    <div id="banModal" class="modal">
+  <div class="modal-content">
+    <h3>سبب الحظر</h3>
+    <textarea id="banReason" placeholder="اكتب السبب هنا..." rows="4"></textarea>
+    <div class="ban-reason-options" style="margin-top: 10px;">
+  <span class="reason-option">ألفاظ مسيئة أو خادشة للحياء</span>
+  <span class="reason-option">تحريض على الكراهية أو العنف</span>
+  <span class="reason-option">تحرش أو تهديد مباشر</span>
+  <span class="reason-option">رسائل متكررة أو مزعجة (سبام)</span>
+</div>
+
+    <div style="margin-top: 10px; display: flex; gap: 10px;">
+      <button id="confirmBan" class="btn">تأكيد الحظر</button>
+      <button id="cancelBan" class="btn btn-cancel">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+    <script type="module" src="./js/admin.js"></script>
+  </body>
+</html>
